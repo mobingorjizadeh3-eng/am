@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amin Gorjizadeh | Biography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f0f0f5;
+      --muted: rgba(240, 240, 245, 0.45);
+      --accent: #7c5cff;
+      --accent2: #00d4ff;
+      --glow: 0 0 40px rgba(124, 92, 255, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Animated background particles */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 85vh;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://i.ibb.co/cn4gmkT/f6c94133-5794-4b7f-b643-9026bea5a70d.jpg') center/cover no-repeat;
+      filter: blur(6px) brightness(0.45) saturate(1.1);
+      transform: scale(1.08);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.15); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 15, 0.3) 0%,
+        rgba(10, 10, 15, 0.55) 50%,
+        rgba(10, 10, 15, 0.95) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #7c5cff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 80px rgba(124, 92, 255, 0.4);
+      margin-bottom: 12px;
+      animation: nameGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes nameGlow {
+      from { filter: drop-shadow(0 0 10px rgba(124, 92, 255, 0.3)); }
+      to { filter: drop-shadow(0 0 25px rgba(124, 92, 255, 0.6)); }
+    }
+
+    .demo-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      animation: fadeUp 1.4s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Skills Section */
+    .skills-section {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: -40px auto 80px;
+      padding: 0 20px;
+    }
+
+    .skills-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), var(--glow);
+      animation: cardIn 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skills-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .skills-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skills-title::before {
+      content: '';
+      width: 4px;
+      height: 22px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      border-radius: 4px;
+    }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skills-list li {
+      font-size: 1.05rem;
+      color: var(--muted);
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: all 0.35s ease;
+      animation: skillItem 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      cursor: default;
+    }
+
+    .skills-list li:hover {
+      background: rgba(124, 92, 255, 0.1);
+      border-color: rgba(124, 92, 255, 0.25);
+      color: #fff;
+      transform: translateX(-6px);
+    }
+
+    .skills-list li:nth-child(1) { animation-delay: 0.7s; }
+    .skills-list li:nth-child(2) { animation-delay: 0.8s; }
+    .skills-list li:nth-child(3) { animation-delay: 0.9s; }
+    .skills-list li:nth-child(4) { animation-delay: 1.0s; }
+    .skills-list li:nth-child(5) { animation-delay: 1.1s; }
+    .skills-list li:nth-child(6) { animation-delay: 1.2s; }
+    .skills-list li:nth-child(7) { animation-delay: 1.3s; }
+    .skills-list li:nth-child(8) { animation-delay: 1.4s; }
+    .skills-list li:nth-child(9) { animation-delay: 1.5s; }
+    .skills-list li:nth-child(10) { animation-delay: 1.6s; }
+
+    @keyframes skillItem {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 20px 50px;
+      animation: fadeUp 1s 1.8s both;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 400;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .footer-link:hover {
+      color: #fff;
+      border-color: rgba(124, 92, 255, 0.4);
+      box-shadow: 0 0 30px rgba(124, 92, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .footer-link:hover::before {
+      transform: translateX(100%);
+    }
+
+    .footer-link span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 600;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      animation: bounce 2s infinite;
+      opacity: 0.5;
+    }
+
+    .scroll-hint svg {
+      width: 24px;
+      height: 24px;
+      stroke: #fff;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero {
+        height: 70vh;
+        min-height: 420px;
+      }
+      .skills-card {
+        padding: 28px 22px;
+      }
+      .skills-list li {
+        font-size: 0.95rem;
+        padding: 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-name">Amin Gorjizadeh</h1>
+      <p class="demo-badge">Demo</p>
+    </div>
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills-section">
+    <div class="skills-card">
+      <h2 class="skills-title">تخصص‌های من</h2>
+      <ul class="skills-list">
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+        <li>Demo</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="https://mobin.cam" target="_blank" rel="noopener" class="footer-link">
+      نسخه تستی ، ساخته شده توسط <span>Mobin studio</span>
+    </a>
+  </footer>
+
+  <script>
+    // Generate floating particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (8 + Math.random() * 14) + 's';
+      p.style.animationDelay = Math.random() * 10 + 's';
+      p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+      p.style.opacity = 0.15 + Math.random() * 0.3;
+      // random color between purple and cyan
+      p.style.background = Math.random() > 0.5 ? '#7c5cff' : '#00d4ff';
+      container.appendChild(p);
+    }
+
+    // Subtle parallax on mouse move
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 12;
+      const y = (e.clientY / window.innerHeight - 0.5) * 12;
+      const bg = document.querySelector('.hero-bg');
+      if (bg) {
+        bg.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+      }
+    });
+  </script>
+</body>
+</html>
