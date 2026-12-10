@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورود ادمین | Amin Gorjizadeh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.1);
+      --text: #f0f0f5;
+      --muted: rgba(240,240,245,0.5);
+      --accent: #7c5cff;
+      --accent2: #00d4ff;
+      --danger: #ff5c7a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .login-box h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .login-box p {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+    .field { margin-bottom: 20px; }
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+    .field input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.3);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .field input:focus { border-color: var(--accent); }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #5b3fd4);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(124,92,255,0.4);
+    }
+    .error {
+      background: rgba(255,92,122,0.15);
+      border: 1px solid rgba(255,92,122,0.3);
+      color: var(--danger);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      display: none;
+      text-align: center;
+    }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .back:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>ورود ادمین</h1>
+    <p>پنل مدیریت سایت Amin Gorjizadeh</p>
+
+    <div class="error" id="errorBox">نام کاربری یا رمز عبور اشتباه است</div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>نام کاربری</label>
+        <input type="text" id="username" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" id="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn">ورود به پنل</button>
+    </form>
+
+    <a href="../index.html" class="back">بازگشت به سایت</a>
+  </div>
+
+  <script>
+    function getPassword() {
+      return localStorage.getItem("amin_admin_pass") || "1234";
+    }
+
+    function addLog(action) {
+      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
+      logs.unshift({
+        id: Date.now(),
+        action,
+        ip: "127.0.0.1 (local)",
+        time: new Date().toLocaleString("fa-IR"),
+        ts: Date.now()
+      });
+      localStorage.setItem("amin_security_logs", JSON.stringify(logs.slice(0, 50)));
+    }
+
+    (function cleanLogs() {
+      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
+      const tenHours = 10 * 60 * 60 * 1000;
+      const filtered = logs.filter(l => Date.now() - l.ts < tenHours);
+      localStorage.setItem("amin_security_logs", JSON.stringify(filtered));
+    })();
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+
+      if (user === "admin" && pass === getPassword()) {
+        sessionStorage.setItem("amin_admin_logged", "1");
+        addLog("ورود موفق");
+        window.location.href = "panel.html";
+      } else {
+        addLog("تلاش ورود ناموفق");
+        document.getElementById("errorBox").style.display = "block";
+      }
+    });
+
+    if (sessionStorage.getItem("amin_admin_logged") === "1") {
+      window.location.href = "panel.html";
+    }
+  </script>
+</body>
+</html>
