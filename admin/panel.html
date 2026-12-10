@@ -27,7 +27,7 @@
     }
     .sidebar {
       width: 260px;
-      background: rgba(0,0,0,0.4);
+      background: rgba(0,0,0,0.45);
       border-left: 1px solid var(--border);
       padding: 28px 0;
       display: flex;
@@ -41,7 +41,7 @@
       font-size: 1.15rem;
       font-weight: 700;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .sidebar .brand span { color: var(--accent); }
     .nav-item {
@@ -54,13 +54,15 @@
       transition: all 0.25s;
       font-size: 0.95rem;
       border-right: 3px solid transparent;
+      user-select: none;
     }
-    .nav-item:hover, .nav-item.active {
-      background: rgba(124,92,255,0.1);
+    .nav-item:hover { background: rgba(124,92,255,0.08); color: #fff; }
+    .nav-item.active {
+      background: rgba(124,92,255,0.12);
       color: #fff;
       border-right-color: var(--accent);
     }
-    .nav-item .icon { font-size: 1.2rem; width: 24px; text-align: center; }
+    .nav-item .icon { font-size: 1.15rem; width: 24px; text-align: center; }
     .sidebar-footer {
       margin-top: auto;
       padding: 20px 24px;
@@ -82,35 +84,40 @@
     .main {
       flex: 1;
       margin-right: 260px;
-      padding: 36px 40px;
-      max-width: 960px;
+      padding: 36px 40px 60px;
+      max-width: 980px;
+      width: 100%;
     }
-    .page-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
-    .page-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+    .page-title { font-size: 1.55rem; font-weight: 700; margin-bottom: 6px; }
+    .page-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
     .section { display: none; }
-    .section.active { display: block; }
+    .section.active { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 24px;
+      padding: 26px;
+      margin-bottom: 22px;
     }
     .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 18px;
+      font-size: 1.08rem;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .field { margin-bottom: 18px; }
+    .field { margin-bottom: 16px; }
     .field label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--muted);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
-    .field input, .field textarea {
+    .field input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
@@ -121,9 +128,8 @@
       font-size: 0.95rem;
       outline: none;
       transition: border-color 0.25s;
-      resize: vertical;
     }
-    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field input:focus { border-color: var(--accent); }
     .btn {
       padding: 12px 24px;
       border: none;
@@ -181,7 +187,7 @@
       padding: 14px 18px;
       border-radius: 10px;
       font-size: 0.9rem;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: none;
     }
     .alert-success {
@@ -197,7 +203,7 @@
     .list-editor {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .list-editor input {
       width: 100%;
@@ -219,24 +225,24 @@
     }
     @media (max-width: 800px) {
       .sidebar { width: 70px; }
-      .sidebar .brand, .nav-item span, .sidebar-footer { display: none; }
+      .sidebar .brand span:not(.icon), .nav-item span:not(.icon), .sidebar-footer { display: none; }
       .nav-item { justify-content: center; padding: 16px; }
-      .main { margin-right: 70px; padding: 24px 18px; }
+      .main { margin-right: 70px; padding: 24px 16px; }
     }
   </style>
 </head>
 <body>
   <aside class="sidebar">
     <div class="brand">پنل <span>ادمین</span></div>
-    <div class="nav-item active" data-section="security">
+    <div class="nav-item active" onclick="showSection('security', this)">
       <span class="icon">🔒</span>
       <span>امنیت</span>
     </div>
-    <div class="nav-item" data-section="edit">
+    <div class="nav-item" onclick="showSection('edit', this)">
       <span class="icon">✏️</span>
       <span>بارگزاری / تغییر</span>
     </div>
-    <div class="nav-item" data-section="password">
+    <div class="nav-item" onclick="showSection('password', this)">
       <span class="icon">🔑</span>
       <span>رمز عبور</span>
     </div>
@@ -248,7 +254,7 @@
   <main class="main">
     <section class="section active" id="sec-security">
       <h1 class="page-title">امنیت</h1>
-      <p class="page-desc">لاگ‌های ورود و خروج سایت. لاگ‌های قدیمی‌تر از ۱۰ ساعت به صورت خودکار حذف می‌شوند.</p>
+      <p class="page-desc">لاگ‌های ورود و خروج. لاگ‌های قدیمی‌تر از ۱۰ ساعت خودکار حذف می‌شوند.</p>
       <div class="card">
         <h3>📋 لاگ فعالیت‌ها</h3>
         <div id="logsContainer"><div class="empty-logs">در حال بارگذاری...</div></div>
@@ -257,17 +263,17 @@
 
     <section class="section" id="sec-edit">
       <h1 class="page-title">بارگزاری / تغییر</h1>
-      <p class="page-desc">ویرایش محتوا و تصویر هدر سایت. تغییرات فقط بعد از زدن دکمه «ذخیره تغییرات» اعمال می‌شوند.</p>
+      <p class="page-desc">ویرایش محتوا و تصویر هدر. فقط بعد از «ذخیره تغییرات» اعمال می‌شود.</p>
       <div class="alert alert-success" id="editSuccess">تغییرات با موفقیت ذخیره شد ✓</div>
 
       <div class="card">
         <h3>🖼 تصویر هدر</h3>
         <div class="field">
-          <label>آپلود تصویر جدید (اختیاری)</label>
+          <label>آپلود تصویر جدید</label>
           <input type="file" id="heroImageInput" accept="image/*" />
           <img id="heroPreview" class="img-preview" alt="پیش‌نمایش" />
         </div>
-        <p style="font-size:0.82rem;color:var(--muted);margin-top:8px;">تا زمانی که ذخیره نکنید، تصویر فعلی سایت تغییر نمی‌کند.</p>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:6px;">تا ذخیره نکنید تصویر سایت عوض نمی‌شود.</p>
       </div>
 
       <div class="card">
@@ -277,7 +283,7 @@
           <input type="text" id="editHeroName" />
         </div>
         <div class="field">
-          <label>متن زیر نام (Badge)</label>
+          <label>متن زیر نام</label>
           <input type="text" id="editHeroBadge" />
         </div>
       </div>
@@ -299,12 +305,12 @@
         <div class="list-editor" id="editCourses"></div>
       </div>
 
-      <button class="btn btn-primary" id="saveAllBtn" style="margin-top:8px;">ذخیره تغییرات</button>
+      <button class="btn btn-primary" id="saveAllBtn">ذخیره تغییرات</button>
     </section>
 
     <section class="section" id="sec-password">
       <h1 class="page-title">تغییر رمز عبور</h1>
-      <p class="page-desc">برای تغییر رمز، ابتدا رمز فعلی را وارد کنید.</p>
+      <p class="page-desc">ابتدا رمز فعلی را وارد کنید.</p>
       <div class="alert alert-success" id="passSuccess">رمز عبور با موفقیت تغییر کرد ✓</div>
       <div class="alert alert-error" id="passError">رمز فعلی اشتباه است</div>
       <div class="card">
@@ -330,7 +336,15 @@
       window.location.href = "index.html";
     }
 
-    const DEFAULTS = {
+    function showSection(name, el) {
+      document.querySelectorAll(".section").forEach(function(s){ s.classList.remove("active"); });
+      document.querySelectorAll(".nav-item").forEach(function(n){ n.classList.remove("active"); });
+      document.getElementById("sec-" + name).classList.add("active");
+      if (el) el.classList.add("active");
+      if (name === "security") renderLogs();
+    }
+
+    var DEFAULTS = {
       heroName: "Amin Gorjizadeh",
       heroBadge: "Demo",
       heroImage: "https://i.ibb.co/cn4gmkT/f6c94133-5794-4b7f-b643-9026bea5a70d.jpg",
@@ -342,10 +356,10 @@
 
     function loadData() {
       try {
-        const s = localStorage.getItem("amin_site_data");
-        if (s) return { ...DEFAULTS, ...JSON.parse(s) };
+        var s = localStorage.getItem("amin_site_data");
+        if (s) return Object.assign({}, DEFAULTS, JSON.parse(s));
       } catch(e) {}
-      return { ...DEFAULTS };
+      return Object.assign({}, DEFAULTS);
     }
 
     function saveData(data) {
@@ -357,10 +371,11 @@
     }
 
     function addLog(action) {
-      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
+      var logs = [];
+      try { logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]"); } catch(e) {}
       logs.unshift({
         id: Date.now(),
-        action,
+        action: action,
         ip: "127.0.0.1 (local)",
         time: new Date().toLocaleString("fa-IR"),
         ts: Date.now()
@@ -369,66 +384,61 @@
     }
 
     (function() {
-      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
-      const limit = 10 * 60 * 60 * 1000;
-      localStorage.setItem("amin_security_logs", JSON.stringify(logs.filter(l => Date.now() - l.ts < limit)));
+      var logs = [];
+      try { logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]"); } catch(e) {}
+      var limit = 10 * 60 * 60 * 1000;
+      localStorage.setItem("amin_security_logs", JSON.stringify(logs.filter(function(l){ return Date.now() - l.ts < limit; })));
     })();
 
-    document.querySelectorAll(".nav-item").forEach(item => {
-      item.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
-        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-        item.classList.add("active");
-        document.getElementById("sec-" + item.dataset.section).classList.add("active");
-        if (item.dataset.section === "security") renderLogs();
-      });
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById("logoutBtn").onclick = function() {
       addLog("خروج از پنل");
       sessionStorage.removeItem("amin_admin_logged");
       window.location.href = "index.html";
-    });
+    };
 
     function renderLogs() {
-      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
-      const box = document.getElementById("logsContainer");
+      var logs = [];
+      try { logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]"); } catch(e) {}
+      var box = document.getElementById("logsContainer");
       if (!logs.length) {
         box.innerHTML = '<div class="empty-logs">هنوز لاگی ثبت نشده است</div>';
         return;
       }
-      let html = `<table class="logs-table"><thead><tr><th>عملیات</th><th>IP</th><th>زمان</th></tr></thead><tbody>`;
-      logs.forEach(l => {
-        const isOk = l.action.includes("موفق") || l.action.includes("خروج");
-        const badge = isOk && !l.action.includes("ناموفق")
+      var html = '<table class="logs-table"><thead><tr><th>عملیات</th><th>IP</th><th>زمان</th></tr></thead><tbody>';
+      logs.forEach(function(l) {
+        var isOk = l.action.indexOf("موفق") !== -1 || l.action.indexOf("خروج") !== -1;
+        var badge = (isOk && l.action.indexOf("ناموفق") === -1)
           ? '<span class="badge badge-success">' + l.action + '</span>'
           : '<span class="badge badge-danger">' + l.action + '</span>';
-        html += `<tr><td>${badge}</td><td>${l.ip}</td><td>${l.time}</td></tr>`;
+        html += '<tr><td>' + badge + '</td><td>' + l.ip + '</td><td>' + l.time + '</td></tr>';
       });
-      html += "</tbody></table>";
+      html += '</tbody></table>';
       box.innerHTML = html;
     }
 
-    let pendingImage = null;
+    var pendingImage = null;
 
     function makeListInputs(containerId, items) {
-      const el = document.getElementById(containerId);
+      var el = document.getElementById(containerId);
       el.innerHTML = "";
-      (items || Array(10).fill("")).forEach((val, i) => {
-        const inp = document.createElement("input");
+      (items || Array(10).fill("")).forEach(function(val, i) {
+        var inp = document.createElement("input");
         inp.type = "text";
-        inp.value = val;
+        inp.value = val || "";
         inp.placeholder = "آیتم " + (i + 1);
         el.appendChild(inp);
       });
     }
 
     function getListValues(containerId) {
-      return Array.from(document.querySelectorAll("#" + containerId + " input")).map(i => i.value.trim());
+      var inputs = document.querySelectorAll("#" + containerId + " input");
+      var arr = [];
+      for (var i = 0; i < inputs.length; i++) arr.push(inputs[i].value.trim());
+      return arr;
     }
 
     function loadEditForm() {
-      const data = loadData();
+      var data = loadData();
       document.getElementById("editHeroName").value = data.heroName;
       document.getElementById("editHeroBadge").value = data.heroBadge;
       makeListInputs("editSkills", data.skills);
@@ -436,26 +446,26 @@
       makeListInputs("editSpecialties", data.specialties);
       makeListInputs("editCourses", data.courses);
       pendingImage = null;
-      const prev = document.getElementById("heroPreview");
+      var prev = document.getElementById("heroPreview");
       prev.classList.remove("show");
       document.getElementById("heroImageInput").value = "";
     }
 
-    document.getElementById("heroImageInput").addEventListener("change", function(e) {
-      const file = e.target.files[0];
+    document.getElementById("heroImageInput").onchange = function(e) {
+      var file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
+      var reader = new FileReader();
       reader.onload = function(ev) {
         pendingImage = ev.target.result;
-        const prev = document.getElementById("heroPreview");
+        var prev = document.getElementById("heroPreview");
         prev.src = pendingImage;
         prev.classList.add("show");
       };
       reader.readAsDataURL(file);
-    });
+    };
 
-    document.getElementById("saveAllBtn").addEventListener("click", () => {
-      const data = loadData();
+    document.getElementById("saveAllBtn").onclick = function() {
+      var data = loadData();
       data.heroName = document.getElementById("editHeroName").value.trim() || data.heroName;
       data.heroBadge = document.getElementById("editHeroBadge").value.trim() || data.heroBadge;
       data.skills = getListValues("editSkills");
@@ -465,17 +475,17 @@
       if (pendingImage) data.heroImage = pendingImage;
       saveData(data);
       addLog("ویرایش محتوا / تصویر");
-      const alert = document.getElementById("editSuccess");
+      var alert = document.getElementById("editSuccess");
       alert.style.display = "block";
-      setTimeout(() => alert.style.display = "none", 3000);
-    });
+      setTimeout(function(){ alert.style.display = "none"; }, 3000);
+    };
 
-    document.getElementById("changePassBtn").addEventListener("click", () => {
-      const oldP = document.getElementById("oldPass").value;
-      const newP = document.getElementById("newPass").value;
-      const newP2 = document.getElementById("newPass2").value;
-      const err = document.getElementById("passError");
-      const ok = document.getElementById("passSuccess");
+    document.getElementById("changePassBtn").onclick = function() {
+      var oldP = document.getElementById("oldPass").value;
+      var newP = document.getElementById("newPass").value;
+      var newP2 = document.getElementById("newPass2").value;
+      var err = document.getElementById("passError");
+      var ok = document.getElementById("passSuccess");
       err.style.display = "none";
       ok.style.display = "none";
 
@@ -500,8 +510,8 @@
       document.getElementById("newPass").value = "";
       document.getElementById("newPass2").value = "";
       ok.style.display = "block";
-      setTimeout(() => ok.style.display = "none", 3000);
-    });
+      setTimeout(function(){ ok.style.display = "none"; }, 3000);
+    };
 
     loadEditForm();
     renderLogs();
