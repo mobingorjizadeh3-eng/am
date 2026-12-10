@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل ادمین | Amin Gorjizadeh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.09);
+      --text: #f0f0f5;
+      --muted: rgba(240,240,245,0.5);
+      --accent: #7c5cff;
+      --accent2: #00d4ff;
+      --danger: #ff5c7a;
+      --success: #3dd68c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+    .sidebar {
+      width: 260px;
+      background: rgba(0,0,0,0.4);
+      border-left: 1px solid var(--border);
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      z-index: 50;
+    }
+    .sidebar .brand {
+      padding: 0 24px 28px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .sidebar .brand span { color: var(--accent); }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s;
+      font-size: 0.95rem;
+      border-right: 3px solid transparent;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: rgba(124,92,255,0.1);
+      color: #fff;
+      border-right-color: var(--accent);
+    }
+    .nav-item .icon { font-size: 1.2rem; width: 24px; text-align: center; }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .logout-btn {
+      width: 100%;
+      padding: 12px;
+      background: rgba(255,92,122,0.12);
+      border: 1px solid rgba(255,92,122,0.25);
+      color: var(--danger);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .logout-btn:hover { background: rgba(255,92,122,0.22); }
+    .main {
+      flex: 1;
+      margin-right: 260px;
+      padding: 36px 40px;
+      max-width: 960px;
+    }
+    .page-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+    .page-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.3);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s;
+      resize: vertical;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5b3fd4);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(124,92,255,0.35);
+    }
+    .logs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .logs-table th, .logs-table td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+    .logs-table th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+    .logs-table tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+    }
+    .badge-success { background: rgba(61,214,140,0.15); color: var(--success); }
+    .badge-danger { background: rgba(255,92,122,0.15); color: var(--danger); }
+    .img-preview {
+      width: 100%;
+      max-width: 320px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+      display: none;
+    }
+    .img-preview.show { display: block; }
+    .alert {
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .alert-success {
+      background: rgba(61,214,140,0.12);
+      border: 1px solid rgba(61,214,140,0.25);
+      color: var(--success);
+    }
+    .alert-error {
+      background: rgba(255,92,122,0.12);
+      border: 1px solid rgba(255,92,122,0.25);
+      color: var(--danger);
+    }
+    .list-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .list-editor input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.25);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .list-editor input:focus { border-color: var(--accent); }
+    .empty-logs {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 800px) {
+      .sidebar { width: 70px; }
+      .sidebar .brand, .nav-item span, .sidebar-footer { display: none; }
+      .nav-item { justify-content: center; padding: 16px; }
+      .main { margin-right: 70px; padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">پنل <span>ادمین</span></div>
+    <div class="nav-item active" data-section="security">
+      <span class="icon">🔒</span>
+      <span>امنیت</span>
+    </div>
+    <div class="nav-item" data-section="edit">
+      <span class="icon">✏️</span>
+      <span>بارگزاری / تغییر</span>
+    </div>
+    <div class="nav-item" data-section="password">
+      <span class="icon">🔑</span>
+      <span>رمز عبور</span>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" id="logoutBtn">خروج از پنل</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="section active" id="sec-security">
+      <h1 class="page-title">امنیت</h1>
+      <p class="page-desc">لاگ‌های ورود و خروج سایت. لاگ‌های قدیمی‌تر از ۱۰ ساعت به صورت خودکار حذف می‌شوند.</p>
+      <div class="card">
+        <h3>📋 لاگ فعالیت‌ها</h3>
+        <div id="logsContainer"><div class="empty-logs">در حال بارگذاری...</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-edit">
+      <h1 class="page-title">بارگزاری / تغییر</h1>
+      <p class="page-desc">ویرایش محتوا و تصویر هدر سایت. تغییرات فقط بعد از زدن دکمه «ذخیره تغییرات» اعمال می‌شوند.</p>
+      <div class="alert alert-success" id="editSuccess">تغییرات با موفقیت ذخیره شد ✓</div>
+
+      <div class="card">
+        <h3>🖼 تصویر هدر</h3>
+        <div class="field">
+          <label>آپلود تصویر جدید (اختیاری)</label>
+          <input type="file" id="heroImageInput" accept="image/*" />
+          <img id="heroPreview" class="img-preview" alt="پیش‌نمایش" />
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:8px;">تا زمانی که ذخیره نکنید، تصویر فعلی سایت تغییر نمی‌کند.</p>
+      </div>
+
+      <div class="card">
+        <h3>📝 اطلاعات اصلی</h3>
+        <div class="field">
+          <label>نام نمایشی</label>
+          <input type="text" id="editHeroName" />
+        </div>
+        <div class="field">
+          <label>متن زیر نام (Badge)</label>
+          <input type="text" id="editHeroBadge" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>تخصص‌های من</h3>
+        <div class="list-editor" id="editSkills"></div>
+      </div>
+      <div class="card">
+        <h3>سوابق کاری</h3>
+        <div class="list-editor" id="editExperience"></div>
+      </div>
+      <div class="card">
+        <h3>تخصص‌ها</h3>
+        <div class="list-editor" id="editSpecialties"></div>
+      </div>
+      <div class="card">
+        <h3>دوره‌های آموزشی</h3>
+        <div class="list-editor" id="editCourses"></div>
+      </div>
+
+      <button class="btn btn-primary" id="saveAllBtn" style="margin-top:8px;">ذخیره تغییرات</button>
+    </section>
+
+    <section class="section" id="sec-password">
+      <h1 class="page-title">تغییر رمز عبور</h1>
+      <p class="page-desc">برای تغییر رمز، ابتدا رمز فعلی را وارد کنید.</p>
+      <div class="alert alert-success" id="passSuccess">رمز عبور با موفقیت تغییر کرد ✓</div>
+      <div class="alert alert-error" id="passError">رمز فعلی اشتباه است</div>
+      <div class="card">
+        <div class="field">
+          <label>رمز عبور فعلی</label>
+          <input type="password" id="oldPass" />
+        </div>
+        <div class="field">
+          <label>رمز عبور جدید</label>
+          <input type="password" id="newPass" />
+        </div>
+        <div class="field">
+          <label>تکرار رمز جدید</label>
+          <input type="password" id="newPass2" />
+        </div>
+        <button class="btn btn-primary" id="changePassBtn">تغییر رمز</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if (sessionStorage.getItem("amin_admin_logged") !== "1") {
+      window.location.href = "index.html";
+    }
+
+    const DEFAULTS = {
+      heroName: "Amin Gorjizadeh",
+      heroBadge: "Demo",
+      heroImage: "https://i.ibb.co/cn4gmkT/f6c94133-5794-4b7f-b643-9026bea5a70d.jpg",
+      skills: Array(10).fill("Demo"),
+      experience: Array(10).fill("Demo"),
+      specialties: Array(10).fill("Demo"),
+      courses: Array(10).fill("Demo")
+    };
+
+    function loadData() {
+      try {
+        const s = localStorage.getItem("amin_site_data");
+        if (s) return { ...DEFAULTS, ...JSON.parse(s) };
+      } catch(e) {}
+      return { ...DEFAULTS };
+    }
+
+    function saveData(data) {
+      localStorage.setItem("amin_site_data", JSON.stringify(data));
+    }
+
+    function getPassword() {
+      return localStorage.getItem("amin_admin_pass") || "1234";
+    }
+
+    function addLog(action) {
+      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
+      logs.unshift({
+        id: Date.now(),
+        action,
+        ip: "127.0.0.1 (local)",
+        time: new Date().toLocaleString("fa-IR"),
+        ts: Date.now()
+      });
+      localStorage.setItem("amin_security_logs", JSON.stringify(logs.slice(0, 50)));
+    }
+
+    (function() {
+      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
+      const limit = 10 * 60 * 60 * 1000;
+      localStorage.setItem("amin_security_logs", JSON.stringify(logs.filter(l => Date.now() - l.ts < limit)));
+    })();
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        item.classList.add("active");
+        document.getElementById("sec-" + item.dataset.section).classList.add("active");
+        if (item.dataset.section === "security") renderLogs();
+      });
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      addLog("خروج از پنل");
+      sessionStorage.removeItem("amin_admin_logged");
+      window.location.href = "index.html";
+    });
+
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem("amin_security_logs") || "[]");
+      const box = document.getElementById("logsContainer");
+      if (!logs.length) {
+        box.innerHTML = '<div class="empty-logs">هنوز لاگی ثبت نشده است</div>';
+        return;
+      }
+      let html = `<table class="logs-table"><thead><tr><th>عملیات</th><th>IP</th><th>زمان</th></tr></thead><tbody>`;
+      logs.forEach(l => {
+        const isOk = l.action.includes("موفق") || l.action.includes("خروج");
+        const badge = isOk && !l.action.includes("ناموفق")
+          ? '<span class="badge badge-success">' + l.action + '</span>'
+          : '<span class="badge badge-danger">' + l.action + '</span>';
+        html += `<tr><td>${badge}</td><td>${l.ip}</td><td>${l.time}</td></tr>`;
+      });
+      html += "</tbody></table>";
+      box.innerHTML = html;
+    }
+
+    let pendingImage = null;
+
+    function makeListInputs(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      (items || Array(10).fill("")).forEach((val, i) => {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = val;
+        inp.placeholder = "آیتم " + (i + 1);
+        el.appendChild(inp);
+      });
+    }
+
+    function getListValues(containerId) {
+      return Array.from(document.querySelectorAll("#" + containerId + " input")).map(i => i.value.trim());
+    }
+
+    function loadEditForm() {
+      const data = loadData();
+      document.getElementById("editHeroName").value = data.heroName;
+      document.getElementById("editHeroBadge").value = data.heroBadge;
+      makeListInputs("editSkills", data.skills);
+      makeListInputs("editExperience", data.experience);
+      makeListInputs("editSpecialties", data.specialties);
+      makeListInputs("editCourses", data.courses);
+      pendingImage = null;
+      const prev = document.getElementById("heroPreview");
+      prev.classList.remove("show");
+      document.getElementById("heroImageInput").value = "";
+    }
+
+    document.getElementById("heroImageInput").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingImage = ev.target.result;
+        const prev = document.getElementById("heroPreview");
+        prev.src = pendingImage;
+        prev.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("saveAllBtn").addEventListener("click", () => {
+      const data = loadData();
+      data.heroName = document.getElementById("editHeroName").value.trim() || data.heroName;
+      data.heroBadge = document.getElementById("editHeroBadge").value.trim() || data.heroBadge;
+      data.skills = getListValues("editSkills");
+      data.experience = getListValues("editExperience");
+      data.specialties = getListValues("editSpecialties");
+      data.courses = getListValues("editCourses");
+      if (pendingImage) data.heroImage = pendingImage;
+      saveData(data);
+      addLog("ویرایش محتوا / تصویر");
+      const alert = document.getElementById("editSuccess");
+      alert.style.display = "block";
+      setTimeout(() => alert.style.display = "none", 3000);
+    });
+
+    document.getElementById("changePassBtn").addEventListener("click", () => {
+      const oldP = document.getElementById("oldPass").value;
+      const newP = document.getElementById("newPass").value;
+      const newP2 = document.getElementById("newPass2").value;
+      const err = document.getElementById("passError");
+      const ok = document.getElementById("passSuccess");
+      err.style.display = "none";
+      ok.style.display = "none";
+
+      if (oldP !== getPassword()) {
+        err.textContent = "رمز فعلی اشتباه است";
+        err.style.display = "block";
+        return;
+      }
+      if (!newP || newP.length < 4) {
+        err.textContent = "رمز جدید باید حداقل ۴ کاراکتر باشد";
+        err.style.display = "block";
+        return;
+      }
+      if (newP !== newP2) {
+        err.textContent = "تکرار رمز جدید مطابقت ندارد";
+        err.style.display = "block";
+        return;
+      }
+      localStorage.setItem("amin_admin_pass", newP);
+      addLog("تغییر رمز عبور");
+      document.getElementById("oldPass").value = "";
+      document.getElementById("newPass").value = "";
+      document.getElementById("newPass2").value = "";
+      ok.style.display = "block";
+      setTimeout(() => ok.style.display = "none", 3000);
+    });
+
+    loadEditForm();
+    renderLogs();
+  </script>
+</body>
+</html>
